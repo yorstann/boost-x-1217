@@ -7,5 +7,6 @@ const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 
 mkdirSync(outputDir, { recursive: true });
-copyFileSync(join(botDir, "POSTS.json"), join(outputDir, "POSTS.json"));
+const source = join(botDir, "POSTS.json");
+copyFileSync(source, join(outputDir, "POSTS.json"));
 console.log("boost-x-1217: POSTS.json copied to", outputDir);
