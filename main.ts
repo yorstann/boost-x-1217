@@ -1,0 +1,11 @@
+// Boost X entry (17 Dec 2026 edition): copies POSTS.json, the list of
+// our four quote posts boosting @makefunai, into the output directory.
+import { copyFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+
+const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
+
+mkdirSync(outputDir, { recursive: true });
+copyFileSync(join(botDir, "POSTS.json"), join(outputDir, "POSTS.json"));
+console.log("boost-x-1217: POSTS.json copied to", outputDir);
